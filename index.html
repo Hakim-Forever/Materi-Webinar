@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi Webinar — Perikanan UGM</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #F5F5F7;
+  --bg2:       #E8E8ED;
+  --bg3:       #DADADF;
+  --card:      #FFFFFF;
+  --card-hov:  #F9F9FB;
+  --ink:       #1D1D1F;
+  --ink2:      #3a3a3c;
+  --ink3:      #6e6e73;
+  --accent:    #0066CC;
+  --accent2:   #0077ED;
+  --gold:      #0055AA;
+  --border:    rgba(0, 0, 0, 0.1);
+  --shadow:    rgba(0, 0, 0, 0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.6;
+}
+
+/* ── HEADER ── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(245, 245, 247, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+}
+.header-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 0;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--accent); letter-spacing: .02em;
+  text-decoration: none; flex-shrink: 0;
+}
+.logo span { color: var(--ink2); }
+.header-divider { flex: 1; height: 1px; background: var(--border); }
+.theme-switcher {
+  display: flex; gap: 6px;
+}
+.theme-btn {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid transparent; cursor: pointer;
+  transition: transform .2s, border-color .2s;
+}
+.theme-btn:hover { transform: scale(1.15); }
+.theme-btn.warm  { background: linear-gradient(135deg, #F5F5F7, #0066CC); }
+.theme-btn.dark  { background: linear-gradient(135deg, #25262B, #228BE6); }
+.theme-btn.peach { background: linear-gradient(135deg, #FFF8F5, #E28743); }
+.theme-btn.active { border-color: var(--accent); }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .82rem; font-weight: 600; color: var(--ink3);
+  text-decoration: none; padding: 6px 14px;
+  border: 1px solid var(--border); border-radius: 50px;
+  transition: all .2s; background: var(--card);
+  white-space: nowrap;
+}
+.back-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  padding: 3rem 1.5rem 1.5rem;
+  display: flex; align-items: flex-end; gap: 1.2rem;
+}
+.hero-eyebrow {
+  font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--accent); display: flex; align-items: center; gap: 8px; margin-bottom: .7rem;
+}
+.hero-eyebrow::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent); opacity: .4; }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900; line-height: 1.15;
+  color: var(--ink); margin-bottom: .6rem;
+}
+.hero-title em { color: var(--accent); font-style: italic; }
+.hero-desc {
+  font-family: 'Lora', serif; font-size: .95rem;
+  color: var(--ink3); line-height: 1.7; max-width: 520px;
+}
+.hero-text { flex: 1; }
+.hero-badge {
+  flex-shrink: 0;
+  background: var(--accent); color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 900;
+  width: 80px; height: 80px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(192, 98, 42, 0.35);
+  position: relative;
+}
+.hero-badge::after {
+  content: 'video'; position: absolute; bottom: -20px;
+  font-family: 'Nunito', sans-serif; font-size: .62rem;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--accent);
+}
+
+/* ── SORT BAR ── */
+.sort-bar {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 1.5rem 1.2rem;
+  display: flex; align-items: center; gap: .6rem;
+  border-bottom: 1px solid var(--border);
+}
+.sort-label { font-size: .78rem; color: var(--ink3); font-weight: 600; }
+.sort-select {
+  font-family: 'Nunito', sans-serif; font-size: .78rem;
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 5px 10px; background: var(--card); color: var(--ink2);
+  cursor: pointer; outline: none;
+}
+.count-badge {
+  margin-left: auto;
+  font-size: .75rem; color: var(--ink3);
+  background: var(--bg2); padding: 4px 12px; border-radius: 50px;
+  border: 1px solid var(--border);
+}
+
+/* ── GRID ── */
+.grid-section {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  padding: 1.8rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.6rem;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .3s cubic-bezier(.22,.68,0,1.2), box-shadow .3s;
+  box-shadow: 0 2px 16px var(--shadow);
+  animation: cardIn .5s ease both;
+}
+@keyframes cardIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px var(--shadow); }
+
+.card-thumb {
+  position: relative; width: 100%; aspect-ratio: 16/9;
+  overflow: hidden; background: #1a1209;
+}
+.card-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .4s ease;
+}
+.card:hover .card-thumb img { transform: scale(1.04); }
+
+.play-btn {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 10, 0, 0.28);
+  transition: background .3s;
+}
+.card:hover .play-btn { background: rgba(20, 10, 0, 0.15); }
+.play-circle {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+  transition: transform .3s cubic-bezier(.22,.68,0,1.2);
+}
+.card:hover .play-circle { transform: scale(1.12); }
+.play-circle svg { width: 20px; height: 20px; fill: var(--accent); margin-left: 3px; }
+
+.sinntech-tag {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--accent); color: white;
+  font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 4px;
+}
+.duration-tag {
+  position: absolute; bottom: 8px; right: 8px;
+  background: rgba(20, 10, 0, 0.72); color: #fff;
+  font-size: .68rem; font-weight: 600; padding: 2px 7px; border-radius: 4px;
+}
+
+.card-body { padding: 1rem 1.1rem 1.2rem; }
+.card-series {
+  font-size: .65rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--gold); margin-bottom: .3rem;
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: .97rem; font-weight: 700; color: var(--ink);
+  line-height: 1.35; margin-bottom: .55rem;
+}
+.card-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: .72rem; color: var(--ink3);
+}
+.card-date { display: flex; align-items: center; gap: 4px; }
+.card-date svg { width: 11px; height: 11px; fill: var(--ink3); }
+.card-dept {
+  background: var(--bg2); color: var(--ink2);
+  padding: 2px 9px; border-radius: 50px;
+  border: 1px solid var(--border); font-weight: 600;
+}
+
+/* ── MODAL ── */
+#modal-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  display: none; align-items: flex-start; justify-content: center;
+  overflow-y: auto; padding: 1.5rem 1rem 4rem;
+  background: rgba(20, 10, 0, 0.78);
+  backdrop-filter: blur(8px);
+}
+#modal-overlay.open { display: flex; animation: modalFadeIn .3s ease; }
+@keyframes modalFadeIn { from{opacity:0} to{opacity:1} }
+
+#modal-box {
+  position: relative; width: 100%; max-width: 800px;
+  background: var(--card); border-radius: 22px; overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+  animation: modalSlideIn .35s cubic-bezier(.22,.68,0,1.2);
+  margin: auto;
+}
+@keyframes modalSlideIn { from{opacity:0;transform:translateY(30px) scale(0.96)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+#modal-close {
+  position: absolute; top: 12px; right: 12px; z-index: 10;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(20,10,0,0.5); border: none; color: white;
+  font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, transform .2s;
+}
+#modal-close:hover { background: var(--accent); transform: rotate(90deg); }
+
+#modal-video-wrap {
+  width: 100%; aspect-ratio: 16/9; background: #000;
+}
+#modal-video-wrap iframe {
+  width: 100%; height: 100%; border: none;
+}
+
+.modal-body { padding: 1.8rem 2rem 2.2rem; }
+.modal-series {
+  font-size: .68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .12em; color: var(--accent); margin-bottom: .5rem;
+}
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  font-weight: 900; color: var(--ink); line-height: 1.25; margin-bottom: .8rem;
+}
+.modal-meta {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  font-size: .75rem; color: var(--ink3);
+  padding-bottom: 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem;
+}
+.modal-meta span { display: flex; align-items: center; gap: 4px; }
+
+/* ── RANGKUMAN ── */
+.summary-label {
+  font-size: .65rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .13em; color: var(--gold);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem;
+}
+.summary-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.summary-intro {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: .92rem; color: var(--ink2); line-height: 1.75;
+  padding: 1rem 1.2rem; background: var(--bg2); border-radius: 10px;
+  border-left: 3px solid var(--gold); margin-bottom: 1.4rem;
+}
+
+.summary-section { margin-bottom: 1.6rem; }
+.section-header {
+  display: flex; align-items: flex-start; gap: .75rem; margin-bottom: .9rem;
+}
+.section-num {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: white;
+  font-family: 'Playfair Display', serif; font-size: .8rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 700; color: var(--ink); line-height: 1.3;
+}
+.section-speaker {
+  font-size: .72rem; color: var(--ink3); font-style: italic; margin-top: 2px;
+}
+
+.point-list { list-style: none; padding-left: .4rem; display: flex; flex-direction: column; gap: .7rem; }
+.point-list li {
+  position: relative; padding-left: 1.2rem;
+  font-family: 'Lora', serif; font-size: .88rem; line-height: 1.7; color: var(--ink2);
+}
+.point-list li::before {
+  content: '›'; position: absolute; left: 0; top: 0;
+  color: var(--accent); font-size: 1rem; font-weight: 700;
+}
+.point-list li strong { color: var(--ink); font-family: 'Nunito', sans-serif; font-weight: 700; font-style: normal; }
+
+.highlight-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb, 0,102,204),.07), rgba(var(--accent-rgb, 0,102,204),.04));
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 1rem 1.2rem; margin: .8rem 0;
+  font-family: 'Lora', serif; font-size: .87rem; line-height: 1.7; color: var(--ink2);
+}
+.highlight-box strong { color: var(--accent); }
+
+.key-msg {
+  margin-top: 1.8rem;
+  background: var(--accent); color: white;
+  border-radius: 14px; padding: 1.2rem 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 600; line-height: 1.6; text-align: center;
+}
+
+.yt-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 1.4rem; color: var(--accent);
+  font-size: .8rem; font-weight: 700; text-decoration: none;
+  border-bottom: 1px dashed var(--accent); padding-bottom: 1px;
+  transition: color .2s;
+}
+.yt-link:hover { color: var(--accent2); }
+
+/* ── DARK THEME: GUNMETAL TECH ── */
+body.dark {
+  --bg:    #25262B;
+  --bg2:   #2C2D33;
+  --bg3:   #33343A;
+  --card:  #1E1F23;
+  --card-hov: #2a2b30;
+  --ink:   #E9ECEF;
+  --ink2:  #C1C2C5;
+  --ink3:  #909296;
+  --accent: #228BE6;
+  --accent2: #339AF0;
+  --gold:  #228BE6;
+  --border: rgba(255,255,255,0.08);
+  --shadow: rgba(0,0,0,0.4);
+}
+body.dark header { background: rgba(30,31,35,0.92); }
+body.dark .sort-select { background: var(--card); color: var(--ink2); }
+
+/* ── WARM THEME: PEACH FUZZ ── */
+body.peach {
+  --bg:    #FFF8F5;
+  --bg2:   #FDEEE6;
+  --bg3:   #FAE0D3;
+  --card:  #FFFFFF;
+  --card-hov: #FFF4EE;
+  --ink:   #4A3728;
+  --ink2:  #6B4F3A;
+  --ink3:  #9C7A5E;
+  --accent: #E28743;
+  --accent2: #F09A55;
+  --gold:  #C8702A;
+  --border: rgba(180,100,50,.15);
+  --shadow: rgba(150,80,30,.1);
+}
+body.peach header { background: rgba(255,248,245,0.92); }
+body.peach .sort-select { background: var(--card); }
+
+@media(max-width:600px){
+  .hero { flex-direction: column; align-items: flex-start; }
+  .hero-badge { display: none; }
+  .grid-section { grid-template-columns: 1fr; }
+  .modal-body { padding: 1.2rem; }
+}
+</style>
+</head>
+<body class="warm">
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="https://hakim-forever.github.io/Tentang-ikan/" class="back-btn">← Kembali</a>
+    <a href="#" class="logo">SinnTech <span>Webinar</span></a>
+    <div class="header-divider"></div>
+    <div class="theme-switcher">
+      <div class="theme-btn warm active" onclick="setTheme('warm')" title="Cloud White"></div>
+      <div class="theme-btn dark" onclick="setTheme('dark')" title="Gunmetal Tech"></div>
+      <div class="theme-btn peach" onclick="setTheme('peach')" title="Peach Fuzz"></div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">🎓 Departemen Perikanan · Universitas Gadjah Mada</div>
+    <h1 class="hero-title">Materi Terbaru <em>Webinar</em></h1>
+    <p class="hero-desc">Rangkuman video webinar ilmiah terpilih, lengkap dengan ringkasan materi yang terstruktur dan mudah dipahami.</p>
+  </div>
+  <div class="hero-badge">▶<br></div>
+</div>
+
+<!-- SORT BAR -->
+<div class="sort-bar">
+  <span class="sort-label">Urutkan:</span>
+  <select class="sort-select" onchange="sortCards(this.value)">
+    <option value="newest">Terbaru</option>
+    <option value="oldest">Terlama</option>
+  </select>
+  <div class="count-badge" id="countBadge">1 Video</div>
+</div>
+
+<!-- GRID -->
+<div class="grid-section" id="videoGrid">
+
+  <div class="card" onclick="openModal('sinntech35')"
+       data-date="2026-05-12" data-id="sinntech35"
+       style="animation-delay: 0.05s">
+    <div class="card-thumb">
+      <img src="https://img.youtube.com/vi/uNNutIN7t60/maxresdefault.jpg"
+           alt="SinnTech 35 Thumbnail"
+           onerror="this.src='https://img.youtube.com/vi/uNNutIN7t60/hqdefault.jpg'">
+      <div class="play-btn">
+        <div class="play-circle">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="sinntech-tag">SinnTech 35</div>
+      <div class="duration-tag">~90 mnt</div>
+    </div>
+    <div class="card-body">
+      <div class="card-series">SinnTech · Episode 35</div>
+      <div class="card-title">Marine Environmental Documentation: Sustaining Economic Resilience</div>
+      <div class="card-meta">
+        <div class="card-date">
+          <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+          12 Mei 2026
+        </div>
+        <div class="card-dept">Perikanan UGM</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /grid -->
+
+<!-- MODAL -->
+<div id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div id="modal-box">
+    <button id="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-video-wrap">
+      <iframe id="modal-iframe" src="" allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+      </iframe>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-series" id="m-series"></div>
+      <div class="modal-title" id="m-title"></div>
+      <div class="modal-meta" id="m-meta"></div>
+      <div id="m-summary"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DATA -->
+<script>
+const videos = {
+  sinntech35: {
+    ytId: 'uNNutIN7t60',
+    series: 'SinnTech · Episode 35',
+    title: 'Marine Environmental Documentation: Sustaining Economic Resilience',
+    date: '12 Mei 2026',
+    dept: 'Departemen Perikanan, Fak. Pertanian — UGM',
+    summary: `
+      <div class="summary-intro">
+        Webinar ini mempertemukan dua perspektif saling melengkapi: analisis oseanografi tentang dampak perubahan iklim pada laut Indonesia, dan strategi membangun resiliensi ekonomi masyarakat pesisir.
+      </div>
+
+      <!-- BAGIAN 1 -->
+      <div class="summary-section">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <div>
+            <div class="section-title">Perubahan Iklim & Fenomena Angin Ekstrem di Laut Indonesia</div>
+            <div class="section-speaker">Dr. rernat. Riza Yuli Ratno Setiawan — Manajemen Sumber Daya Akuatik UGM</div>
+          </div>
+        </div>
+        <ul class="point-list">
+          <li>Indonesia diapit <strong>Samudra Pasifik</strong> (dipengaruhi ENSO) dan <strong>Samudra Hindia</strong> (dipengaruhi IOD). Data Argo Float mencatat <strong>tren kenaikan suhu laut signifikan hingga kedalaman 2 km</strong> sejak 2015.</li>
+          <li>Oktober 2024–April 2025: rekor <strong>11 siklon tropis</strong> di Samudra Hindia tenggara terbentuk dalam satu musim.</li>
+        </ul>
+
+        <div class="highlight-box">
+          🌀 <strong>Paradoks Siklon Seroja (2021):</strong> Badai menghancurkan infrastruktur darat di Laut Sawu, namun di sisi lain memicu <em>upwelling</em> yang meningkatkan kesuburan laut hingga 10 hari setelah badai — sayangnya nelayan kecil tidak bisa melaut karena gelombang tinggi.
+        </div>
+
+        <ul class="point-list">
+          <li>Analisis 30 tahun (1994–2024): durasi angin ekstrem <strong>semakin intensif di Jawa Utara & Selatan</strong>, terutama Januari–Februari.</li>
+          <li><strong>Shifting Baseline:</strong> Pemodelan habitat Tuna Albakora menunjukkan banyak nelayan menangkap ikan di area probabilitas rendah — menandakan <strong>pengetahuan tradisional turun-temurun (melihat burung, buih laut) diduga sudah tidak valid</strong> untuk memprediksi lokasi ikan saat ini.</li>
+        </ul>
+      </div>
+
+      <!-- BAGIAN 2 -->
+      <div class="summary-section">
+        <div class="section-header">
+          <div class="section-num">2</div>
+          <div>
+            <div class="section-title">Strategi Membangun Ekonomi Pesisir yang Resilien</div>
+            <div class="section-speaker">Salwa Raihana, S.Pi. — Business Development & Project Manager, Senang Ecoservice</div>
+          </div>
+        </div>
+        <ul class="point-list">
+          <li>Potensi <em>Blue Economy</em> Indonesia mencapai <strong>1,3 triliun USD</strong>, menghidupi ~3,2 juta nelayan tangkap (2024). Namun sektor ini paling rentan terhadap perubahan iklim — dampak dirasakan dari <strong>"Jaring hingga Piring"</strong>.</li>
+          <li>Akibat perubahan iklim, nelayan harus melaut <strong>3–5 mil lebih jauh</strong>, meningkatkan biaya BBM dengan risiko pulang tanpa hasil.</li>
+          <li><strong>Dampak Gender:</strong> Perempuan pesisir menanggung beban ganda — ketika tangkapan berkurang, mereka mencari nafkah tambahan sambil tetap mengurus rumah tangga.</li>
+        </ul>
+
+        <div class="highlight-box">
+          🏛️ <strong>3 Pilar Resiliensi:</strong><br><br>
+          <strong>Ekologi</strong> — Kawasan Konservasi Perairan & restorasi mangrove untuk pemulihan stok ikan.<br><br>
+          <strong>Ekonomi</strong> — Diversifikasi penghidupan (wisata bahari, budidaya), produk bernilai tambah, asuransi iklim & <em>blue finance</em>.<br><br>
+          <strong>Sosial & Institusional</strong> — Tata Kelola Berbasis Komunitas (CBFM): mempertemukan kebijakan pemerintah (<em>top-down</em>) dengan realitas lokal (<em>bottom-up</em>).
+        </div>
+      </div>
+
+      <!-- DISKUSI -->
+      <div class="summary-section">
+        <div class="section-header">
+          <div class="section-num">★</div>
+          <div>
+            <div class="section-title">Proyeksi El Niño 2026: "Godzilla El Niño"</div>
+            <div class="section-speaker">Sesi Diskusi</div>
+          </div>
+        </div>
+        <ul class="point-list">
+          <li>Model iklim mengindikasikan potensi <strong>"Godzilla El Niño"</strong> di 2026 — bahkan bisa melampaui intensitas 2015 dan 2019.</li>
+          <li>Di daratan: <strong>kemarau panjang ekstrem</strong>. Di laut: angin kuat memicu <em>upwelling</em> masif sehingga laut Indonesia menjadi <strong>sangat subur</strong>. Tantangannya adalah kesiapan infrastruktur nelayan untuk memanfaatkan momentum itu dengan aman.</li>
+        </ul>
+      </div>
+
+      <div class="key-msg">
+        "Membangun ekonomi kelautan yang resilien menghadapi perubahan iklim bukan lagi sebuah pilihan — melainkan suatu keharusan yang esensial melalui kolaborasi lintas sektor."
+      </div>
+
+      <a class="yt-link" href="https://www.youtube.com/watch?v=uNNutIN7t60" target="_blank" rel="noopener">
+        ▶ Tonton di YouTube
+      </a>
+    `
+  }
+};
+
+function openModal(id) {
+  const v = videos[id];
+  if (!v) return;
+  document.getElementById('modal-iframe').src = `https://www.youtube.com/embed/${v.ytId}?autoplay=1&rel=0`;
+  document.getElementById('m-series').textContent = v.series;
+  document.getElementById('m-title').textContent = v.title;
+  document.getElementById('m-meta').innerHTML = `<span>📅 ${v.date}</span><span>🏛️ ${v.dept}</span>`;
+  document.getElementById('m-summary').innerHTML = `
+    <div class="summary-label">Rangkuman Materi</div>
+    ${v.summary}
+  `;
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('open');
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.getElementById('modal-iframe').src = '';
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function setTheme(t) {
+  document.body.className = t;
+  document.querySelectorAll('.theme-btn').forEach(b => {
+    b.classList.toggle('active', b.classList.contains(t));
+  });
+}
+
+function sortCards(val) {
+  const grid = document.getElementById('videoGrid');
+  const cards = [...grid.querySelectorAll('.card')];
+  cards.sort((a, b) => {
+    const da = new Date(a.dataset.date), db = new Date(b.dataset.date);
+    return val === 'newest' ? db - da : da - db;
+  });
+  cards.forEach(c => grid.appendChild(c));
+}
+
+// Update count
+document.getElementById('countBadge').textContent =
+  document.querySelectorAll('.card').length + ' Video';
+</script>
+</body>
+</html>
